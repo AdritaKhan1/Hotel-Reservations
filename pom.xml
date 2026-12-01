@@ -83,6 +83,13 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+            <!-- Runs *IT classes (e.g. ReservationConcurrencyIT) during `mvn verify`.
+                 Surefire only picks up *Test classes, so without this the
+                 concurrency test never ran. Executions come from the Spring Boot parent. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+            </plugin>
         </plugins>
     </build>
 </project>
