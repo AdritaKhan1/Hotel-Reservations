@@ -19,6 +19,9 @@
 
     <properties>
         <java.version>21</java.version>
+        <!-- Boot 3.3.5 pins Testcontainers 1.20.x, whose Docker client API is too
+             old for the Docker Engine on current GitHub runners. -->
+        <testcontainers.version>1.21.4</testcontainers.version>
     </properties>
 
     <dependencies>
